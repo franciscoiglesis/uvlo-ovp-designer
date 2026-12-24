@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: macos-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.14"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest -q
+      - run: uvlo-ovp open examples/design.json --json
+      - if: runner.os == 'Linux'
+        run: |
+          python -m build
+          python -m twine check --strict dist/*
+          python -m venv "$RUNNER_TEMP/installed"
+          "$RUNNER_TEMP/installed/bin/python" -m pip install dist/*.whl
+          "$RUNNER_TEMP/installed/bin/uvlo-ovp" devices --device ltc4365
+          "$RUNNER_TEMP/installed/bin/uvlo-ovp" design --device tps26630 --uvlo-edge rising --top 1 --json
+          "$RUNNER_TEMP/installed/bin/uvlo-ovp" open examples/design.json --output "$RUNNER_TEMP/results.csv"

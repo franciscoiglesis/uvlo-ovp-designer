@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uvlo-ovp-designer"
+version = "1.0.0"
+description = "Design and evaluate three-resistor UVLO and OVP networks in the terminal."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["textual>=8.2,<9"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.urls]
+Repository = "https://github.com/franciscoiglesis/uvlo-ovp-designer"
+Documentation = "https://github.com/franciscoiglesis/uvlo-ovp-designer/tree/main/docs"
+Issues = "https://github.com/franciscoiglesis/uvlo-ovp-designer/issues"
+
+[project.scripts]
+uvlo-ovp = "uvlo_ovp.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.14", "build", "twine"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uvlo_ovp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/docs", "/README.md", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

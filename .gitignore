@@ -1,0 +1,33 @@
+# Python environments, tools and distribution artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Machine-local settings and credentials
+.env
+.env.*
+!.env.example
+/.aws/
+/.agents/
+/.codex/
+/AGENTS.md
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local designs and exports from the examples
+/design.json
+/profile.json
+/rail.json
+/results.json
+/results.csv

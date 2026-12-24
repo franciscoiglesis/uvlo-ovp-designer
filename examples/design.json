@@ -1,0 +1,14 @@
+{
+  "mode": "design",
+  "uvlo": 8.5,
+  "ovp": 35,
+  "vin": 36,
+  "series": "E96",
+  "tolerance": 0.01,
+  "reverse": true,
+  "fixed": [null, null, null],
+  "i_min": 0.00005,
+  "i_max": 0.0002,
+  "ovp_max": 38,
+  "top": 3
+}

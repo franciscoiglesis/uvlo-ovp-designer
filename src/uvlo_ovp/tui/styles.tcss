@@ -1,0 +1,85 @@
+$ink: #0b131e;
+$uvbase: #111e2c;
+$uvpanel: #17293a;
+$mint: #55e7c2;
+$muted: #92adc0;
+$bright: #ebf6ff;
+$amber: #ffcb7c;
+
+Screen { background: $ink; color: $bright; }
+#brand { height: 1; background: $uvpanel; padding: 0 2; }
+#logo { color: $mint; text-style: bold; width: auto; }
+#device { color: $bright; width: 1fr; text-align: right; margin-right: 3; }
+#version { width: auto; color: $muted; }
+Tabs { height: 2; margin: 0 1; }
+Tab { padding: 0 2; height: 1; color: $muted; }
+Tab.-active { color: $mint; text-style: bold; }
+Tabs Underline { color: $mint; background: $uvpanel; }
+#workspace { height: 1fr; padding: 0 1; }
+#parameters { width: 34; padding: 0 2; background: $uvbase; scrollbar-size: 1 1; }
+#output { width: 1fr; margin-left: 1; }
+#inspection { height: 16; padding: 0 2; background: $uvbase; scrollbar-size: 1 1; }
+.section { height: 1; text-style: bold; color: $mint; margin: 1 0; }
+#circuit { height: auto; color: $amber; margin-bottom: 1; }
+#analysis { height: auto; }
+#hint { color: $muted; height: auto; margin: 1 0; }
+.field { height: 1; margin-bottom: 1; }
+.caption { color: $muted; width: 15; height: 1; }
+Input, Select { width: 1fr; background: $uvpanel; }
+Input:focus { background: #214053; color: $mint; }
+#parameters Input, #devices_view Input { height: 1; padding: 0 1; }
+#parameters Select, #parameters SelectCurrent, #devices_view Select, #devices_view SelectCurrent { height: 1; padding: 0; }
+#reverse { margin-bottom: 1; }
+#calculate { width: 100%; margin-top: 1; background: #13695d; color: $bright; text-style: bold; }
+#calculate:focus { background: $mint; color: $ink; }
+Collapsible { background: $uvbase; border: none; padding: 0; }
+CollapsibleTitle { padding: 0; color: $amber; }
+Collapsible > Contents { padding: 1 0 0 0; }
+#results { background: $uvbase; height: 1fr; scrollbar-size: 1 1; }
+DataTable > .datatable--header { background: $uvpanel; color: $muted; text-style: bold; }
+DataTable > .datatable--even-row { background: $uvbase; }
+DataTable > .datatable--odd-row { background: #132333; }
+DataTable > .datatable--cursor { background: #184739; color: $bright; }
+DataTable:focus > .datatable--cursor { background: $mint; color: $ink; text-style: bold; }
+#status { height: auto; max-height: 3; margin: 0 1; padding: 0 1; color: $muted; }
+#status.problem { color: $amber; }
+Footer { background: $uvpanel; }
+#help_view, #devices_view { display: none; padding: 1 3; height: 1fr; background: $uvbase; }
+FileDialog { align: center middle; background: #040a1280; }
+#dialog { width: 64; height: auto; padding: 0 2 1 2; background: $uvbase; border: round $mint; }
+#dialog Horizontal { height: 1; margin-top: 1; }
+#dialog Input { width: 100%; }
+#dialog Button { margin-right: 1; }
+.narrow #parameters { width: 29; padding: 0 1; }
+.narrow .caption { width: 13; }
+.narrow #inspection { height: 19; padding: 0 1; }
+.short #inspection { height: 2fr; }
+.short #results { height: 1fr; }
+.short .field { margin-bottom: 0; }
+.short .section { margin: 0 0 1 0; }
+.short #calculate { height: 1; border: none; min-height: 1; }
+.short #hint { display: none; }
+#devices_view .caption { width: 16; }
+#devices_view .column { width: 1fr; color: $mint; text-style: bold; }
+#devices_view Input { margin-right: 1; }
+#profile_actions { height: 1; margin-bottom: 1; }
+#profile_actions Button { width: 1fr; max-width: 23; margin-right: 1; min-width: 10; padding: 0; }
+.short #headline { margin: 0; }
+.short #circuit { margin-bottom: 1; }
+.short #table_title { margin: 0; }
+
+#limit_note { color: $amber; height: auto; margin-bottom: 1; }
+#spec_view, #editor { height: 1fr; scrollbar-size: 1 1; }
+#spec { height: auto; }
+#devices_view .field { margin-bottom: 1; }
+.short #devices_view { padding: 0 2; }
+.short #devices_view .field { margin-bottom: 0; }
+.short #profile_actions { margin: 1 0; }
+.short #reverse { margin-bottom: 0; }
+.short #calculate { margin-top: 0; }
+DetailView { align: center middle; background: #040a12b0; }
+#detail_panel { width: 100%; max-width: 114; height: 100%; max-height: 38; padding: 0 2; background: $uvbase; border: round $mint; }
+#detail_panel VerticalScroll { height: 1fr; scrollbar-size: 1 1; }
+#detail_keys { color: $muted; height: 1; }
+#detail_title { margin: 0 0 1 0; }
+#detail { height: auto; }
